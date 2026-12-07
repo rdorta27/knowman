@@ -6,6 +6,8 @@ Notes pile up and stop being read. `grep` doesn't answer "what did we decide abo
 
 It runs entirely on your machine: Postgres with pgvector for the index, Ollama for embeddings, no API key required.
 
+The site, with the architecture diagram and the slides, is at https://rdorta27.github.io/knowman-site/.
+
 ## What it looks like
 
 Search returns the passages themselves, with line ranges:
@@ -271,8 +273,7 @@ Not a note editor, not a wiki, not a wrapper around a single vendor's API. It re
 
 ## Roadmap
 
-- **Shipped** — indexing with citable line ranges, CLI, HTTP and MCP surfaces, a job queue and folder watcher, answers with a configurable provider, groundedness eval, and a note-writing agent.
-- **Next** — a public demo URL on free-tier cloud infrastructure, with retrieval and citations working without any paid key.
+- **Shipped** — indexing with citable line ranges; CLI, HTTP, and MCP; a job queue and folder watcher; answers with a configurable provider; groundedness eval; a note-writing agent; install on Docker or natively on the same machine; an API token and a per-IP rate limit; a monitoring panel that can reindex and run eval; an HNSW index on the embeddings. The site is published at https://rdorta27.github.io/knowman-site/. It runs on the machine where it is installed.
 
 ## License
 

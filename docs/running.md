@@ -3,7 +3,7 @@
 ## On a new machine
 
 ```bash
-git clone https://github.com/radorta27/knowman
+git clone https://github.com/rdorta27/knowman
 cd knowman
 ./install.sh
 ```

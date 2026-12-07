@@ -6,8 +6,8 @@
     "expect_path_contains": "decision-log.md"
   },
   {
-    "id": "deploy-target",
-    "question": "what deployment target does the project use",
+    "id": "vector-extension",
+    "question": "which postgres extension stores the vectors",
     "expect": "citation",
     "expect_path_contains": "decision-log.md"
   },
@@ -90,8 +90,8 @@
     "expect_path_contains": "roadmap-notes.md"
   },
   {
-    "id": "next-cycle-deploy",
-    "question": "what does the next cycle deploy",
+    "id": "ollama-needs-no-key",
+    "question": "does ollama need an api key",
     "expect": "citation",
     "expect_path_contains": "roadmap-notes.md"
   },

@@ -2,6 +2,36 @@
 
 Newest first. Each entry matches a released tag.
 
+## v0.2.10 — 2026-09-16
+
+- The monitoring panel can reindex the corpus and run eval. Both buttons call the same routes as the CLI and the HTTP API.
+
+## v0.2.9 — 2026-09-16
+
+- The embedding column has an HNSW index. At about 100,000 chunks a search was roughly 60× faster than a sequential scan.
+- A block longer than 200 lines is split into consecutive chunks that keep their own line ranges, so one unbroken note cannot become a single unbounded embedding.
+
+## v0.2.8 — 2026-09-16
+
+- `GET /dashboard` shows files on disk against files indexed, the job queue, the last groundedness score, and recent queries. It refreshes every 5 seconds.
+- `GET /status`, `GET /files`, `GET /jobs/recent`, and `GET /traces/recent` expose the same facts over HTTP.
+
+## v0.2.7 — 2026-09-16
+
+- When `API_TOKEN` is set, every route but `/health` requires `Authorization: Bearer`. Unset, the API stays open.
+- `RATE_LIMIT_PER_MINUTE` answers 429 after that many requests from one IP. `0` turns the limit off.
+- With a token set, `/docs` takes it once per browser session.
+
+## v0.2.6 — 2026-09-16
+
+- `./install.sh --mode native` runs on Postgres, pgvector, and Ollama installed on the host. The script never runs `sudo`: it prints the command for whatever is missing and stops.
+- Docker and native mode share ports. Native mode refuses to start while the Docker stack is up.
+- The worker and the watcher have systemd user units under `deploy/systemd/`.
+
+## v0.2.5 — 2026-09-15
+
+- The README and `docs/` are written for someone opening the project for the first time: how to install it, every command, every endpoint, and how the pieces fit.
+
 ## v0.2.4 — 2026-09-15
 
 - The install works on a machine it has never run on: it names the right package for your distribution, checks that Docker actually answers before starting, and fails with a fix rather than a stack trace.
