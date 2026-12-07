@@ -258,6 +258,26 @@ Everything works with no key at all: retrieval, citations, and eval never depend
 - **`worker` / `watcher`** — the watcher turns file events into jobs; the worker runs them.
 - **`api` / `cli` / `mcp_server`** — three surfaces over one implementation.
 
+## My role
+
+I designed and built knowman alone. I defined the scope (answer only from a folder of Markdown notes, and cite the file and the lines), the module boundaries, the retrieval rule and the evaluation. I wrote the labeled dataset of 25 questions on the sample notes, and I review each release against it.
+
+## Decisions I made
+
+- **Postgres with pgvector, behind one module.** `store` is the only module that speaks SQL, so a change of vector engine stays in one place. [Architecture](#architecture)
+- **No evidence, no answer.** A chunk beyond the distance threshold does not count. An empty result gives an explicit negative, and the language model is not called. [How it works](#how-it-works)
+- **Measure retrieval without a model as judge.** Groundedness is a match rate against labels, and each run is stored, so a drop is visible. This eval found a chunking bug. [Eval](docs/testing.md#eval-retrieval-health)
+- **Local first, no key required.** Ollama gives embeddings and answers; other providers are optional, over plain HTTP, without vendor SDKs. Every port binds to `127.0.0.1`. [Configuration](#configuration), [Security](#security)
+- **One implementation, three surfaces.** The CLI, the HTTP API and the MCP server call the same logic. [Interfaces](#interfaces), [MCP](docs/mcp.md)
+
+## How it was built
+
+The code was written with AI coding agents (Claude Code and Grok). I directed the work and led the review, and I own the design, the rules and the evaluation.
+
+## Status
+
+Prototype, under construction (v0.2.10); it runs on the machine where it is installed. Groundedness 25/25 is a **real run** on the **sample (synthetic) notes** in `corpus/dummy/`. It is a regression check, not a benchmark.
+
 ## Security
 
 - No query concatenates SQL; every value is a bound parameter.
